@@ -1,6 +1,6 @@
 // Add your links here. A button appears once its link is filled in.
 const LINKS = {
-  discord: "",
+  discord: "https://discord.gg/hdXGSjEYh7",
   github: ""
 };
 
@@ -133,10 +133,7 @@ function showDownloads(data) {
   el("hero-planned").classList.add("ghost");
   el("hero-note").textContent = "A police mod for GTA VI. Available to download now.";
   el("faq-download").textContent = "Yes. Get it from the Download section on this site. Don't trust copies posted elsewhere.";
-  el("stage-first").classList.remove("now");
-  el("stage-current").remove();
-  el("stage-release").classList.add("now");
-  el("release-text").textContent = "Out now. Get it from the Download section.";
+  el("leo-state").textContent = "Out now";
   if (location.hash === "#download") el("download").scrollIntoView();
 }
 
