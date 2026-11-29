@@ -186,8 +186,9 @@ function showRoadmap(data) {
 }
 
 fetch("roadmap.json", { cache: "no-store" })
-  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then(showRoadmap)
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
+  // Drop whole-line // comments, which plain JSON doesn't allow.
+  .then(text => showRoadmap(JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""))))
   .catch(err => {
     el("roadmap-error").hidden = false;
     console.warn("Check roadmap.json:", err.message);
