@@ -1,12 +1,12 @@
 {
-  "enabled": true,
+  "enabled": false,
   "files": [
     {
       "name": "VICE PD",
       "version": "0.1.0",
       "date": "Add release date",
       "size": "Add file size",
-      "url": "https://github.com/YOUR-USERNAME/vice-pd/releases/download/v0.1.0/VICE-PD.zip",
+      "url": "https://github.com/VICE-PD/vice-pd.github.io/releases/download/#####",
       "requirements": "Add what players need before installing",
       "notes": ["Add what is new in this version"]
     }
