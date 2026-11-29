@@ -134,6 +134,10 @@ function showDownloads(data) {
   el("hero-note").textContent = "A police mod for GTA VI. Available to download now.";
   el("faq-download").textContent = "Yes. Get it from the Download section on this site. Don't trust copies posted elsewhere.";
   el("leo-state").textContent = "Out now";
+  el("stage-first").classList.remove("current");
+  el("stage-current").remove();
+  el("stage-release").classList.add("current");
+  el("release-text").textContent = "Out now. Get it from the Download section.";
   if (location.hash === "#download") el("download").scrollIntoView();
 }
 
