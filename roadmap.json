@@ -1,0 +1,87 @@
+// VICE PD roadmap
+// Status options: "done", "current", "planned", "later"
+// Colors: "police", "fire", "more"
+// Keep each comment on its own line, starting with //
+{
+  "stages": [
+    // Stage 1: police work. Delete "label" when you change this status.
+    {
+      "title": "LEO",
+      "color": "police",
+      "status": "current",
+      "label": "Up first",
+      "summary": "Police work on the streets of Leonida.",
+      "features": [
+        "Patrols and dispatch calls",
+        "Traffic stops and pursuits",
+        "Arrests, warnings and tickets"
+      ],
+      // Release steps for LEO. Move on by setting one to "done" and the next to "current".
+      "steps": [
+        {
+          "name": "Planning and design",
+          "status": "current",
+          "text": "Deciding how patrols, calls and arrests should play."
+        },
+        {
+          "name": "Prototype",
+          "status": "planned",
+          "text": "Depends on GTA VI being available on PC with a way to mod it."
+        },
+        {
+          "name": "Testing",
+          "status": "planned",
+          "text": "A small group tries early builds and reports problems."
+        },
+        {
+          "name": "Public release",
+          "status": "planned",
+          "text": "No date yet. The download will be posted on this site."
+        }
+      ]
+    },
+    // Stage 2: updates to police work. Set to "current" when LEO is done.
+    {
+      "title": "LEO improvements",
+      "color": "police",
+      "status": "planned",
+      "summary": "Deepening police work using player feedback.",
+      "features": [
+        "More calls across the map",
+        "Smarter suspects and backup",
+        "Fixes and performance"
+      ]
+    },
+    // Stage 3: fire and medical work.
+    {
+      "title": "Fire / EMS",
+      "color": "fire",
+      "status": "planned",
+      "summary": "Go on duty as a firefighter or medic.",
+      "features": [
+        "Fire calls and rescues",
+        "Medical calls and patient care",
+        "Hospital transport"
+      ]
+    },
+    // Stage 4: updates to fire and medical work.
+    {
+      "title": "Fire / EMS improvements",
+      "color": "fire",
+      "status": "planned",
+      "summary": "Deepening fire and medical work using player feedback.",
+      "features": [
+        "More emergency types",
+        "Better teamwork between services",
+        "Fixes and performance"
+      ]
+    },
+    // Stage 5: placeholder for future plans. Add new stages above this one.
+    {
+      "title": "And more",
+      "color": "more",
+      "status": "later",
+      "summary": "Further updates will be added here as they're planned."
+    }
+  ]
+}
