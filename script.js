@@ -133,11 +133,6 @@ function showDownloads(data) {
   el("hero-planned").classList.add("ghost");
   el("hero-note").textContent = "A police mod for GTA VI. Available to download now.";
   el("faq-download").textContent = "Yes. Get it from the Download section on this site. Don't trust copies posted elsewhere.";
-  el("leo-state").textContent = "Out now";
-  el("stage-first").classList.remove("current");
-  el("stage-current").remove();
-  el("stage-release").classList.add("current");
-  el("release-text").textContent = "Out now. Get it from the Download section.";
   if (location.hash === "#download") el("download").scrollIntoView();
 }
 
@@ -145,3 +140,55 @@ fetch("downloads.json", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then(showDownloads)
   .catch(err => console.warn("Downloads are hidden. Check downloads.json:", err.message));
+
+// The roadmap comes from roadmap.json. To move on, change the "status" values.
+const STATUS_LABELS = { done: "Done", current: "In progress", planned: "Planned", later: "Later" };
+
+function statusOf(item) {
+  const status = String(item.status || "").toLowerCase();
+  return Object.hasOwn(STATUS_LABELS, status) ? status : "planned";
+}
+
+function showRoadmap(data) {
+  const stages = data.stages.filter(s => s && s.title);
+  if (!stages.length) throw new Error("no stages with a title");
+
+  el("roadmap-list").replaceChildren(...stages.map(s => {
+    const status = statusOf(s);
+    const color = ["police", "fire"].includes(s.color) ? s.color : "more";
+    const item = make("li", "", `${color} ${status}`);
+    const card = make("div", "", "stage");
+    const head = make("div", "", "stage-head");
+    head.append(make("h3", s.title), make("span", s.label || STATUS_LABELS[status], "state"));
+    card.append(head);
+    if (s.summary) card.append(make("p", s.summary));
+    if (Array.isArray(s.features) && s.features.length) {
+      const list = make("ul");
+      list.append(...s.features.map(f => make("li", String(f))));
+      card.append(list);
+    }
+    const steps = Array.isArray(s.steps) ? s.steps.filter(x => x && x.name) : [];
+    if (steps.length) {
+      const list = make("ol", "", "steps");
+      list.append(...steps.map(step => {
+        const state = statusOf(step);
+        const row = make("li", "", state);
+        row.append(make("strong", step.name), make("span", STATUS_LABELS[state], "step-state"));
+        if (step.text) row.append(make("p", step.text));
+        return row;
+      }));
+      card.append(make("h4", "Steps to release"), list);
+    }
+    item.append(card);
+    return item;
+  }));
+  if (location.hash === "#roadmap") el("roadmap").scrollIntoView();
+}
+
+fetch("roadmap.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(showRoadmap)
+  .catch(err => {
+    el("roadmap-error").hidden = false;
+    console.warn("Check roadmap.json:", err.message);
+  });
