@@ -23,6 +23,11 @@
 
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
+<style>
+.community{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2rem;padding-top:2rem;padding-bottom:2rem}
+.community-text{flex:1 1 280px;max-width:520px}
+.community-widget{flex:0 0 auto;width:350px;max-width:100%;height:500px;border-radius:8px}
+</style>
 
 <script type="application/ld+json">
 {
@@ -43,6 +48,7 @@
     <a href="#duty">On duty</a>
     <a href="#download" id="download-link" hidden>Download</a>
     <a href="#roadmap">Roadmap</a>
+    <a href="#community">Community</a>
     <a href="#faq">Questions</a>
   </nav>
 </header>
@@ -55,6 +61,7 @@
     <div class="actions">
       <a class="btn" href="#download" id="hero-download" hidden>Download VICE PD</a>
       <a class="btn" href="#duty" id="hero-planned">See what's planned</a>
+      <a class="btn" href="https://discord.com/servers/vice-pd-1576045852961804528" target="_blank" rel="noopener">Support the project</a>
       <a class="btn ghost" data-link="discord" hidden>Join our Discord</a>
       <a class="btn ghost" data-link="github" hidden>Follow on GitHub</a>
     </div>
@@ -86,6 +93,15 @@
       </div>
       <noscript><p>Turn on JavaScript to use the dispatch board.</p></noscript>
     </div>
+  </section>
+
+  <section id="community" class="wrap community">
+    <div class="community-text">
+      <h2>Join the community</h2>
+      <p>Follow development, share ideas and chat with other players on our Discord. If you'd like to help keep the project going, you can support it there too.</p>
+      <p><a class="btn" href="https://discord.com/servers/vice-pd-1576045852961804528" target="_blank" rel="noopener">Support the project</a></p>
+    </div>
+    <iframe class="community-widget" src="https://discord.com/widget?id=1576045852961804528&amp;theme=dark" width="350" height="500" title="VICE PD Discord server" loading="lazy" style="border:0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
   </section>
 
   <section id="download" class="wrap download" hidden>
